@@ -21,16 +21,17 @@ IUPAC ambiguity codes are treated as sets of possible nucleotides.
 | `A`, `C`, `G`, `T`                               | Standard nucleotide states                            |
 | `U`                                              | Treated as `T`                                        |
 | `R`, `Y`, `S`, `W`, `K`, `M`, `B`, `D`, `H`, `V` | IUPAC ambiguity codes                                 |
-| `N`, `X`, `?`, `-`                               | Missing data; ignored during the invariant-site check |
+| `N`, `X`, `.`, `~`, `!`, `O`, `?`, `-`           | Missing data; ignored during the invariant-site check |
 
 Examples:
 
-| Site    | Result                                                                 |
-| ------- | ---------------------------------------------------------------------- |
-| `A A A` | Invariant                                                              |
-| `A R G` | Invariant, because `R` means `A/G` and a common state remains possible |
-| `A C G` | Variable                                                               |
-| `N ? -` | Treated as invariant because no nucleotide state is observed           |
+| Site    | Result                                                                               |
+| ------- | ------------------------------------------------------------------------------------ |
+| `A A A` | Invariant                                                                            |
+| `A R A` | Invariant, because `R` is `A/G`, all samples can be explained by the common state A. |
+| `A R G` | Variable, because no common base across all samples.                                 |
+| `A C G` | Variable                                                                             |
+| `N ? -` | Treated as invariant because no nucleotide state is observed                         |
 
 ## Requirements
 
@@ -109,7 +110,8 @@ iqtree2 -s input.ascbias.phy -m MFP+ASC
 ## Notes
 
 - This script is intended for DNA/RNA nucleotide alignments.
-- Sites containing only `N`, `X`, `?`, and `-` are removed.
+- Sites containing only `N`, `X`, `.`, `~`, `!`, `O`, `?`, and `-` are removed.
+- In sequential PHYLIP input, `.` is treated as missing data.
 - Unsupported alignment characters cause an error.
 - PHYLIP files with spaces in taxon names are not supported.
 - Confirmed that the output matches that of raxml_ascbias.py using the demo data from the repository

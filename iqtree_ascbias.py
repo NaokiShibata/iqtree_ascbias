@@ -30,6 +30,10 @@ IUPAC_BASES = {
     "V": frozenset("ACG"),
     "N": frozenset(),
     "X": frozenset(),
+    ".": frozenset(),
+    "~": frozenset(),
+    "!": frozenset(),
+    "O": frozenset(),
     "?": frozenset(),
     "-": frozenset(),
 }

@@ -1,8 +1,8 @@
+[日本語](/README.md) | [English](README.en.md)
+
 # iqtree ascbias
 
 IQ-TREE の `+ASC` モデルで使用するために、PHYLIP アラインメントから不変サイトを除去する Python スクリプトです。
-
-English documentation: [README.en.md](README.en.md)
 
 ## Motivation
 

@@ -118,6 +118,8 @@ def remove_invariant_sites(
     names: list[str],
     sequences: list[str],
 ) -> tuple[list[str], int, int]:
+    if not sequences or not sequences[0]:
+        raise ValueError("empty alignment: no taxa or no sites")
     site_count = len(sequences[0])
     keep_indexes = [
         index

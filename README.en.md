@@ -1,8 +1,8 @@
+[日本語](README.md) | [English](README.en.md)
+
 # iqtree ascbias
 
 A Python script for removing invariant sites from PHYLIP alignments before running IQ-TREE with `+ASC` models.
-
-Japanese documentation: [README.md](README.md)
 
 ## Motivation
 
